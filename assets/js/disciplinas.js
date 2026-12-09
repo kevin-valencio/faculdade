@@ -24,4 +24,4 @@ window.DISCIPLINAS = {
 window.ORDEM_DISCIPLINAS = ["fia", "ps", "sdm"];
 
 /* Versão usada para forçar o navegador a baixar arquivos novos após cada atualização. */
-window.VERSAO = "20261209-1";
+window.VERSAO = "20261209-2";

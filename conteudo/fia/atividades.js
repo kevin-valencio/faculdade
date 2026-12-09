@@ -2,6 +2,172 @@ registrarAtividades({
  "disciplina": "fia",
  "grupos": [
   {
+ "id": "prova",
+ "titulo": "Prova — Questões 1 a 9",
+ "fonte": "Prova enviada por foto (2026-12-09)",
+ "questoes": [
+  {
+   "numero": 1,
+   "enunciado": "<p><strong>QUESTÃO 1 (300 pontos)</strong></p><p>Uma empresa de tecnologia está desenvolvendo um sistema inteligente para auxiliar na tomada de decisões em ambientes industriais. O sistema utiliza Lógica Fuzzy para interpretar informações provenientes de sensores, considerando variáveis como temperatura, pressão e umidade.</p><p>Durante o desenvolvimento, um dos programadores questionou a utilização da lógica fuzzy, argumentando que os sistemas computacionais tradicionais trabalham com valores binários (verdadeiro ou falso), enquanto a lógica nebulosa permite representar situações em que uma informação pode pertencer parcialmente a diferentes conjuntos.</p><p>Considerando os fundamentos da Lógica Fuzzy, analise as afirmações a seguir:</p><p>I. Na lógica clássica, uma proposição assume exclusivamente os valores verdadeiro ou falso, enquanto na lógica fuzzy uma proposição pode apresentar diferentes graus de verdade, normalmente representados por valores entre 0 e 1.</p><p>II. Na lógica fuzzy, o grau de pertinência de um elemento a determinado conjunto representa uma probabilidade de esse elemento pertencer ao conjunto.</p><p>III. A fuzzificação consiste no processo de transformar valores numéricos de entrada em graus de pertinência associados a conjuntos fuzzy.</p><p>IV. A defuzzificação transforma os resultados fuzzy obtidos pelo sistema de inferência em valores numéricos que podem ser utilizados em decisões ou ações de controle.</p><p>V. Na lógica fuzzy, um elemento que apresenta grau de pertinência 0,5 pertence obrigatoriamente a dois conjuntos fuzzy com o mesmo grau de pertinência.</p><p>Assinale a alternativa que apresenta apenas as afirmações CORRETAS.</p>",
+   "alternativas": [
+    "I, II e III, apenas.",
+    "I, III e IV, apenas.",
+    "II, IV e V, apenas.",
+    "I, II, III e V, apenas."
+   ],
+   "resposta": "b",
+   "resolucao": "<ul><li><strong>I – Verdadeira.</strong> É a diferença central: a lógica clássica é bivalente (0 ou 1) e a fuzzy trabalha com graus de verdade no intervalo [0, 1].</li><li><strong>II – Falsa.</strong> Pertinência não é probabilidade. O grau 0,7 diz quanto o elemento é compatível com o conjunto (vagueza), e não a chance de ele pertencer (incerteza sobre um evento). Exemplo: 28 °C é 0,7 \"quente\" com certeza; não há sorteio envolvido.</li><li><strong>III – Verdadeira.</strong> Fuzzificação é a primeira etapa do sistema fuzzy: o valor medido pelo sensor (ex.: 28 °C) passa pelas funções de pertinência e vira graus em cada conjunto (ex.: quente 0,8; agradável 0,2).</li><li><strong>IV – Verdadeira.</strong> Defuzzificação é a última etapa: o conjunto fuzzy resultante da inferência vira um número único (ex.: método do centroide), que aciona a ação de controle.</li><li><strong>V – Falsa.</strong> \"Obrigatoriamente\" torna a afirmação falsa. Os graus de um elemento dependem de como as funções foram definidas; ter 0,5 em um conjunto não obriga a ter 0,5 em outro, nem a pertencer a exatamente dois conjuntos.</li></ul>",
+   "comentarios": {
+    "a": "Incorreta: inclui a II e omite a IV.",
+    "b": "Correta: I, III e IV são as únicas verdadeiras.",
+    "c": "Incorreta: II e V são falsas.",
+    "d": "Incorreta: inclui II e V e omite a IV."
+   },
+   "fonte": "U3 - Livro Didático (Lógica nebulosa: conjuntos fuzzy, funções de pertinência, fuzzificação e defuzzificação). A distinção pertinência x probabilidade é conhecimento geral."
+  },
+  {
+   "numero": 2,
+   "enunciado": "<p><strong>QUESTÃO 2 (300 pontos)</strong></p><p>Uma equipe de pesquisadores está desenvolvendo uma rede neural profunda (<em>Deep Learning</em>) para reconhecimento de imagens médicas. Durante os experimentos, os pesquisadores perceberam que as primeiras camadas da rede apresentavam atualizações muito pequenas em seus pesos, dificultando o aprendizado e provocando uma redução significativa na velocidade de convergência do modelo.</p><p>Após investigar o problema, identificaram que a rede utilizava a função de ativação sigmoide em diversas camadas e possuía uma grande quantidade de camadas ocultas.</p><p>Considerando os mecanismos de treinamento das redes neurais artificiais, assinale a alternativa CORRETA.</p>",
+   "alternativas": [
+    "O problema ocorre porque a retropropagação do erro atualiza exclusivamente os pesos da camada de saída, não permitindo que as camadas anteriores recebam informações sobre o erro cometido.",
+    "O problema é causado exclusivamente pelo excesso de neurônios na camada de entrada, sendo resolvido pela substituição da função sigmoide por uma função linear em todas as camadas ocultas.",
+    "O problema é conhecido como gradiente desaparecido (<em>Vanishing Gradient</em>), podendo ocorrer quando a multiplicação sucessiva de derivadas pequenas durante a retropropagação faz com que os gradientes das primeiras camadas se aproximem de zero, dificultando a atualização dos pesos.",
+    "O gradiente desaparecido ocorre quando os pesos da rede aumentam indefinidamente durante o treinamento, provocando atualizações excessivamente grandes nas primeiras camadas e impedindo a convergência."
+   ],
+   "resposta": "c",
+   "resolucao": "<p>Os sintomas do enunciado (sigmoide em muitas camadas, primeiras camadas quase sem atualização, convergência lenta) são exatamente o <strong>gradiente desaparecido</strong>. A derivada da sigmoide vale no máximo 0,25; na retropropagação, o gradiente de uma camada inicial é o produto das derivadas de todas as camadas seguintes (regra da cadeia). Multiplicar muitos números ≤ 0,25 leva o resultado para perto de zero, e o ajuste do peso (taxa × gradiente) fica minúsculo.</p>",
+   "comentarios": {
+    "a": "Incorreta: a retropropagação leva o erro da saída até a primeira camada; todas as camadas são atualizadas.",
+    "b": "Incorreta: a causa não é a camada de entrada, e trocar por funções lineares faria a rede inteira equivaler a uma única camada linear (perde a capacidade de aprender padrões não lineares). A solução usual é a ReLU.",
+    "c": "Correta: descreve a causa e o efeito do gradiente desaparecido.",
+    "d": "Incorreta: descreve o problema oposto, o gradiente explosivo (exploding gradient)."
+   },
+   "fonte": "U4 - Livro Didático, Aulas 4.1 a 4.4 (Perceptron, MLP, retropropagação, CNN, aprendizado profundo). Derivada máxima da sigmoide (0,25), ReLU como solução e gradiente explosivo: conhecimento geral."
+  },
+  {
+   "numero": 3,
+   "enunciado": "<p><strong>QUESTÃO 3 (300 pontos)</strong></p><p>Uma equipe de desenvolvimento está implementando um sistema de inteligência artificial para classificar automaticamente imagens em duas categorias. Inicialmente, os pesquisadores optaram por utilizar o algoritmo Perceptron de camada única devido à sua simplicidade e capacidade de aprendizado supervisionado. Durante os testes, o sistema apresentou resultados satisfatórios em problemas de classificação nos quais era possível separar as classes por uma fronteira linear. Entretanto, ao ser utilizado para resolver o problema lógico XOR (OU exclusivo), o algoritmo não conseguiu encontrar uma combinação de pesos que classificasse corretamente todas as entradas. Considerando os fundamentos matemáticos e computacionais do algoritmo Perceptron, analise as afirmações:</p><p>I. O principal objetivo do algoritmo Perceptron é aprender os pesos das conexões entre as entradas e o neurônio, permitindo estabelecer uma fronteira de decisão para classificar os dados.</p><p>II. O Perceptron de camada única consegue aprender qualquer função lógica booleana, inclusive XOR, desde que sejam aumentadas suficientemente as épocas de treinamento e a taxa de aprendizagem.</p><p>III. Uma das principais limitações do Perceptron simples é sua incapacidade de resolver problemas que não sejam linearmente separáveis, pois sua fronteira de decisão é representada por um hiperplano.</p><p>IV. O algoritmo Perceptron aprende por meio de exemplos rotulados, comparando a saída produzida com a saída desejada e ajustando os pesos quando ocorre erro de classificação.</p><p>V. O Perceptron tem como objetivo principal descobrir automaticamente a quantidade ideal de camadas ocultas e neurônios necessários para representar qualquer problema de classificação.</p><p>Assinale a alternativa que apresenta apenas as afirmações CORRETAS.</p>",
+   "alternativas": [
+    "I, II e V, apenas.",
+    "I, III e IV, apenas.",
+    "II, III e V, apenas.",
+    "I, II, III e IV, apenas."
+   ],
+   "resposta": "b",
+   "resolucao": "<ul><li><strong>I – Verdadeira.</strong> O Perceptron calcula a soma ponderada das entradas mais o bias e aplica um limiar; treinar é encontrar os pesos que posicionam a reta (hiperplano) separando as classes.</li><li><strong>II – Falsa.</strong> O XOR não é linearmente separável: nenhuma reta separa (0,1) e (1,0) de (0,0) e (1,1). Mais épocas ou taxa maior não mudam isso; é limite da estrutura, não do treino. A solução é uma MLP com camada oculta.</li><li><strong>III – Verdadeira.</strong> É a limitação apontada por Minsky e Papert (1969): a fronteira do Perceptron é linear (um hiperplano), então só resolve problemas linearmente separáveis, como AND e OR.</li><li><strong>IV – Verdadeira.</strong> É aprendizado supervisionado: w ← w + η (d − y) x, ou seja, os pesos só mudam quando a saída y difere da desejada d.</li><li><strong>V – Falsa.</strong> O Perceptron simples não tem camadas ocultas e não escolhe arquitetura; quem define camadas e neurônios é o projetista.</li></ul>",
+   "comentarios": {
+    "a": "Incorreta: II e V são falsas.",
+    "b": "Correta: I, III e IV.",
+    "c": "Incorreta: II e V são falsas e falta a I.",
+    "d": "Incorreta: inclui a II."
+   },
+   "fonte": "U4 - Livro Didático, Aulas 4.1 a 4.4 (Perceptron, MLP, retropropagação, CNN, aprendizado profundo). Regra de atualização e Minsky e Papert: conhecimento geral."
+  },
+  {
+   "numero": 4,
+   "enunciado": "<p><strong>QUESTÃO 4 (300 pontos)</strong></p><p>Uma empresa de tecnologia está desenvolvendo um sistema inteligente de reconhecimento de imagens utilizando uma Rede Neural Profunda (<em>Deep Neural Network – DNN</em>). O funcionamento da rede envolve quatro etapas principais: entrada de dados (<em>Input Layer</em>), processamento nas camadas ocultas (<em>Hidden Layers</em>), aprendizado (<em>Training</em>) e geração de resultados (<em>Output Layer</em>). Durante o desenvolvimento, os pesquisadores observaram que a rede consegue identificar características específicas nas imagens, ajustar os pesos das conexões entre os neurônios durante o treinamento e, posteriormente, classificar imagens que não foram utilizadas no processo de aprendizagem.</p><p>Considerando a arquitetura e o funcionamento das redes neurais profundas, analise as afirmações:</p><p>I. A camada de entrada (<em>Input Layer</em>) é responsável por receber os dados que serão processados pela rede, podendo representar informações como imagens, textos, áudios e dados numéricos.</p><p>II. As camadas ocultas (<em>Hidden Layers</em>) realizam operações matemáticas sobre os dados recebidos, permitindo identificar características e padrões progressivamente mais complexos, conforme a arquitetura e as funções utilizadas.</p><p>III. Durante o treinamento, a rede ajusta os pesos das conexões entre os neurônios com o objetivo de reduzir a diferença entre os resultados produzidos e os resultados esperados.</p><p>IV. A camada de saída (<em>Output Layer</em>) é responsável exclusivamente por armazenar os pesos aprendidos durante o treinamento, não participando da classificação ou geração de respostas.</p><p>V. Quanto maior a quantidade de camadas ocultas, necessariamente maior será a precisão da rede neural, independentemente da qualidade dos dados e do processo de treinamento.</p><p>Assinale a alternativa que apresenta apenas as afirmações CORRETAS.</p>",
+   "alternativas": [
+    "I, II e III, apenas.",
+    "I, III e IV, apenas.",
+    "II, III, IV e V, apenas.",
+    "I, II, III e V, apenas."
+   ],
+   "resposta": "a",
+   "resolucao": "<ul><li><strong>I – Verdadeira.</strong> A camada de entrada só recebe os dados (pixels, palavras codificadas, amostras de áudio, números), sem processá-los; tem um neurônio por atributo.</li><li><strong>II – Verdadeira.</strong> Cada camada oculta aplica soma ponderada + função de ativação não linear; empilhadas, extraem padrões cada vez mais abstratos (bordas → formas → objetos).</li><li><strong>III – Verdadeira.</strong> É o objetivo do treino: minimizar a função de perda (erro entre saída e rótulo) ajustando pesos via retropropagação e gradiente descendente.</li><li><strong>IV – Falsa.</strong> É o contrário: a saída é justamente quem produz a resposta (ex.: probabilidades com softmax). Os pesos ficam distribuídos nas conexões de todas as camadas.</li><li><strong>V – Falsa.</strong> \"Necessariamente\" e \"independentemente\" tornam falsa. Mais camadas podem causar overfitting, gradiente desaparecido e custo maior; dados ruins limitam qualquer rede.</li></ul>",
+   "comentarios": {
+    "a": "Correta: I, II e III.",
+    "b": "Incorreta: inclui a IV.",
+    "c": "Incorreta: IV e V são falsas.",
+    "d": "Incorreta: inclui a V."
+   },
+   "fonte": "U4 - Livro Didático, Aulas 4.1 a 4.4 (Perceptron, MLP, retropropagação, CNN, aprendizado profundo)."
+  },
+  {
+   "numero": 5,
+   "enunciado": "<p><strong>QUESTÃO 5 (300 pontos)</strong></p><p>Uma empresa de tecnologia está desenvolvendo dois sistemas inteligentes para identificar fraudes em transações financeiras. O primeiro sistema utiliza algoritmos tradicionais de Machine Learning, nos quais os especialistas selecionam e definem características relevantes dos dados, como valor da transação, localização, horário e frequência de compras. O segundo sistema utiliza Deep Learning, baseado em uma rede neural artificial com múltiplas camadas ocultas, capaz de aprender automaticamente representações e padrões a partir de grandes volumes de dados.</p><p>Considerando as características e diferenças entre Machine Learning e Deep Learning, analise as afirmações:</p><p>I. Machine Learning é uma área da Inteligência Artificial que permite aos sistemas aprender padrões a partir de dados, sem que todas as regras de decisão precisem ser explicitamente programadas.</p><p>II. Deep Learning é uma subárea de Machine Learning que utiliza redes neurais artificiais com múltiplas camadas para aprender representações complexas dos dados.</p><p>III. Nos algoritmos tradicionais de Machine Learning, a extração e seleção manual de características (<em>Feature Engineering</em>) frequentemente possuem papel importante, enquanto o Deep Learning pode aprender automaticamente representações relevantes durante o treinamento.</p><p>IV. Machine Learning tradicional sempre exige maior quantidade de dados e maior capacidade computacional do que Deep Learning, independentemente do algoritmo e da aplicação utilizados.</p><p>V. Deep Learning elimina completamente a necessidade de preparação dos dados, pois suas redes neurais conseguem interpretar qualquer informação diretamente, sem pré-processamento.</p><p>Assinale a alternativa que apresenta apenas as afirmações CORRETAS.</p>",
+   "alternativas": [
+    "I, II e III, apenas.",
+    "I, III e IV, apenas.",
+    "II, IV e V, apenas.",
+    "I, II, III e V, apenas."
+   ],
+   "resposta": "a",
+   "resolucao": "<ul><li><strong>I – Verdadeira.</strong> É a definição clássica de aprendizado de máquina (Arthur Samuel): o sistema aprende com os dados em vez de ter todas as regras programadas.</li><li><strong>II – Verdadeira.</strong> Hierarquia: IA ⊃ Machine Learning ⊃ Deep Learning. O \"profundo\" vem das muitas camadas ocultas.</li><li><strong>III – Verdadeira.</strong> No ML tradicional o especialista escolhe os atributos (valor, horário, local); no DL as camadas aprendem as representações sozinhas a partir dos dados brutos.</li><li><strong>IV – Falsa.</strong> É o inverso: o Deep Learning é que costuma exigir muito mais dados e processamento (GPUs). Além disso, \"sempre\" e \"independentemente\" tornam a afirmação absoluta.</li><li><strong>V – Falsa.</strong> \"Elimina completamente\" é falso. DL ainda precisa de dados limpos, rotulados, normalizados e no formato certo (ex.: redimensionar imagens, tokenizar textos).</li></ul>",
+   "comentarios": {
+    "a": "Correta: I, II e III.",
+    "b": "Incorreta: inclui a IV e omite a II.",
+    "c": "Incorreta: IV e V são falsas.",
+    "d": "Incorreta: inclui a V."
+   },
+   "fonte": "U2 - Livro Didático (aprendizado de máquina) e U4 - Livro Didático, Aulas 4.1 a 4.4 (Perceptron, MLP, retropropagação, CNN, aprendizado profundo). A comparação de custo de dados entre ML e DL é conhecimento geral."
+  },
+  {
+   "numero": 6,
+   "enunciado": "<p><strong>QUESTÃO 6 (300 pontos)</strong></p><p>Uma empresa de tecnologia está desenvolvendo soluções inteligentes para diferentes setores da sociedade. Entre os projetos estão um sistema de reconhecimento facial, uma ferramenta de diagnóstico médico baseada em imagens, um assistente virtual capaz de compreender comandos de voz e um veículo autônomo que identifica obstáculos e interpreta o ambiente ao seu redor. Para implementar essas soluções, a equipe considera utilizar a técnica de Aprendizado Profundo (<em>Deep Learning</em>).</p><p>Considerando as aplicações e características do Deep Learning, analise as afirmações:</p><p>I. As Redes Neurais Convolucionais (CNN) são amplamente utilizadas no processamento de imagens, pois conseguem aprender características visuais, como bordas, texturas, formas e padrões mais complexos.</p><p>II. O Deep Learning pode ser aplicado ao processamento de linguagem natural, permitindo desenvolver sistemas capazes de traduzir idiomas, resumir textos, responder perguntas e interpretar comandos em linguagem humana.</p><p>III. Os veículos autônomos podem utilizar Deep Learning para interpretar imagens capturadas por câmeras, identificar pedestres, reconhecer placas de trânsito e detectar obstáculos durante a navegação.</p><p>IV. O Deep Learning é utilizado exclusivamente no reconhecimento de imagens e vídeos, não apresentando aplicações relevantes no processamento de áudio, linguagem natural ou sistemas de recomendação.</p><p>V. As aplicações de Deep Learning dispensam completamente a necessidade de dados de treinamento, pois as redes neurais conseguem identificar padrões e tomar decisões sem passar por um processo de aprendizagem.</p><p>Assinale a alternativa que apresenta apenas as afirmações CORRETAS.</p>",
+   "alternativas": [
+    "I, III e IV, apenas.",
+    "II, IV e V, apenas.",
+    "I, II, III e V, apenas.",
+    "I, II e III, apenas."
+   ],
+   "resposta": "d",
+   "resolucao": "<ul><li><strong>I – Verdadeira.</strong> Os filtros convolucionais aprendem bordas nas primeiras camadas e formas e objetos nas mais profundas; por isso a CNN é o padrão em visão computacional.</li><li><strong>II – Verdadeira.</strong> RNN, LSTM e Transformers são usadas em tradução, resumo, perguntas e respostas e assistentes virtuais.</li><li><strong>III – Verdadeira.</strong> Visão computacional com CNN é peça central da percepção de veículos autônomos (pedestres, placas, obstáculos).</li><li><strong>IV – Falsa.</strong> \"Exclusivamente\" é falso: o próprio enunciado cita assistente de voz (áudio e PLN); DL também é usado em recomendação.</li><li><strong>V – Falsa.</strong> Sem dados não há aprendizado: redes neurais aprendem justamente ajustando pesos a partir de exemplos de treinamento.</li></ul>",
+   "comentarios": {
+    "a": "Incorreta: inclui a IV.",
+    "b": "Incorreta: IV e V são falsas.",
+    "c": "Incorreta: inclui a V.",
+    "d": "Correta: I, II e III."
+   },
+   "fonte": "U4 - Livro Didático, Aulas 4.1 a 4.4 (Perceptron, MLP, retropropagação, CNN, aprendizado profundo)."
+  },
+  {
+   "numero": 7,
+   "enunciado": "<p><strong>QUESTÃO 7 (300 pontos)</strong></p><p>Uma empresa de tecnologia está desenvolvendo um sistema de inteligência artificial capaz de identificar automaticamente imagens de gatos e cachorros. Para isso, utiliza uma Rede Neural Convolucional (<em>Convolutional Neural Network – CNN</em>). Durante o treinamento, são apresentadas à rede milhares de imagens previamente identificadas. A CNN processa essas imagens, produz uma classificação e compara o resultado obtido com a classificação correta. Quando ocorre um erro, uma função de perda (<em>Loss Function</em>) calcula a diferença entre a previsão e o resultado esperado. Em seguida, o algoritmo <em>Backpropagation</em> calcula os gradientes, permitindo que um otimizador, como o <em>Gradient Descent</em>, atualize os pesos e filtros da rede.</p><p>Com base no funcionamento e no processo de aprendizagem das Redes Neurais Convolucionais, analise as afirmações:</p><p>I. Durante o treinamento supervisionado, a CNN utiliza imagens previamente classificadas para aprender padrões que permitam identificar corretamente novos exemplos.</p><p>II. A função de perda (<em>Loss Function</em>) é responsável por calcular o erro entre a classificação produzida pela rede e a classificação esperada, fornecendo uma medida do desempenho do modelo.</p><p>III. O algoritmo <em>Backpropagation</em> é responsável por calcular os gradientes que indicam como os pesos e filtros da rede devem ser ajustados para reduzir o erro.</p><p>IV. O otimizador, como o <em>Gradient Descent</em>, é responsável por identificar e classificar diretamente as imagens, dispensando a utilização da função de perda e do algoritmo <em>Backpropagation</em>.</p><p>V. Durante o treinamento, os filtros da CNN podem aprender características visuais, como bordas, linhas, texturas e formas, contribuindo para o reconhecimento de padrões mais complexos nas imagens.</p><p>Assinale a alternativa que apresenta apenas as afirmações CORRETAS.</p>",
+   "alternativas": [
+    "I, II e III, apenas.",
+    "I, II, III e V, apenas.",
+    "II, III e IV, apenas.",
+    "I, III, IV e V, apenas."
+   ],
+   "resposta": "b",
+   "resolucao": "<ul><li><strong>I – Verdadeira.</strong> Imagens rotuladas (gato/cachorro) = aprendizado supervisionado; o objetivo é generalizar para imagens novas.</li><li><strong>II – Verdadeira.</strong> A perda (ex.: entropia cruzada) mede o quanto a previsão erra; quanto menor, melhor o modelo.</li><li><strong>III – Verdadeira.</strong> A retropropagação aplica a regra da cadeia da saída para a entrada e calcula a derivada da perda em relação a cada peso e filtro.</li><li><strong>IV – Falsa.</strong> O otimizador não classifica nada: ele só usa os gradientes (vindos da perda via backpropagation) para atualizar os pesos, w ← w − η·∂L/∂w. Depende das duas etapas, não as dispensa.</li><li><strong>V – Verdadeira.</strong> Os filtros começam aleatórios e, com o treino, viram detectores de bordas, linhas e texturas; camadas seguintes combinam isso em formas e objetos.</li></ul><p><strong>Ciclo do treino:</strong> imagem → previsão (forward) → perda → gradientes (backpropagation) → atualização (otimizador) → repete.</p>",
+   "comentarios": {
+    "a": "Incorreta: omite a V, que é verdadeira.",
+    "b": "Correta: I, II, III e V.",
+    "c": "Incorreta: inclui a IV e omite I e V.",
+    "d": "Incorreta: inclui a IV e omite a II."
+   },
+   "fonte": "U4 - Livro Didático, Aulas 4.1 a 4.4 (Perceptron, MLP, retropropagação, CNN, aprendizado profundo). (CNN, entropia cruzada, filtros aprendidos)."
+  },
+  {
+   "numero": 8,
+   "enunciado": "<p><strong>QUESTÃO 8 (300 pontos)</strong></p><p>Um grupo de pesquisadores está desenvolvendo um sistema inteligente de controle de temperatura utilizando Lógica Fuzzy. Para isso, foram definidos conjuntos fuzzy denominados <em>fria</em>, <em>agradável</em> e <em>quente</em>. Durante o desenvolvimento, os pesquisadores estabeleceram funções de pertinência para determinar o grau com que cada temperatura pertence a esses conjuntos. Por exemplo, uma temperatura de 28 °C pode apresentar grau de pertinência 0,8 no conjunto <em>quente</em> e 0,2 no conjunto <em>agradável</em>.</p><p>Considerando os conceitos e as características das funções de pertinência na Lógica Fuzzy, analise as afirmações:</p><p>I. A função de pertinência representa o grau de intensidade com que determinado elemento pertence a um conjunto fuzzy, podendo assumir valores entre 0 e 1.</p><p>II. As funções de pertinência possuem interpretação probabilística, indicando a probabilidade de determinado elemento pertencer a um conjunto fuzzy.</p><p>III. As funções de pertinência podem apresentar diferentes formatos, sendo definidas de acordo com o problema e o conhecimento utilizado na construção do sistema fuzzy.</p><p>IV. As funções de pertinência podem ser monotonicamente crescentes, monotonicamente decrescentes ou apresentar uma região crescente seguida de uma região decrescente.</p><p>V. As funções de pertinência são necessariamente objetivas e universais, não dependendo do conhecimento ou dos critérios utilizados pelos especialistas na construção do sistema.</p><p>Assinale a alternativa que apresenta apenas as afirmações CORRETAS.</p>",
+   "alternativas": [
+    "I, II e III, apenas.",
+    "I, III e IV, apenas.",
+    "II, IV e V, apenas.",
+    "I, II, III e V, apenas."
+   ],
+   "resposta": "b",
+   "resolucao": "<ul><li><strong>I – Verdadeira.</strong> μ(x) ∈ [0, 1]: 0 = não pertence, 1 = pertence totalmente, valores intermediários = pertinência parcial (28 °C: 0,8 quente).</li><li><strong>II – Falsa.</strong> Mesmo erro da questão 1: pertinência mede grau de compatibilidade (vagueza), não probabilidade.</li><li><strong>III – Verdadeira.</strong> Formatos comuns: triangular, trapezoidal, gaussiana, sigmoide; a escolha depende do problema e do especialista.</li><li><strong>IV – Verdadeira.</strong> Crescente: \"quente\" (sobe com a temperatura); decrescente: \"fria\"; crescente e depois decrescente: \"agradável\" (triangular ou trapezoidal).</li><li><strong>V – Falsa.</strong> É o contrário: as funções são subjetivas e dependem do contexto e do especialista (28 °C pode ser quente em Curitiba e agradável em Manaus).</li></ul>",
+   "comentarios": {
+    "a": "Incorreta: inclui a II e omite a IV.",
+    "b": "Correta: I, III e IV.",
+    "c": "Incorreta: II e V são falsas.",
+    "d": "Incorreta: inclui II e V."
+   },
+   "fonte": "U3 - Livro Didático (Lógica nebulosa: conjuntos fuzzy, funções de pertinência, fuzzificação e defuzzificação)."
+  },
+  {
+   "numero": 9,
+   "enunciado": "<p><strong>QUESTÃO 9 (1600 pontos)</strong></p><p>As Redes Neurais Profundas (<em>Deep Neural Networks – DNN</em>) são modelos de Inteligência Artificial que utilizam diversas camadas ocultas para aprender padrões e características cada vez mais complexos a partir dos dados.</p><p>Por exemplo, em um sistema de reconhecimento facial, as primeiras camadas podem aprender a identificar linhas, bordas e contornos; as camadas intermediárias podem identificar características como olhos, nariz e boca; enquanto as camadas mais profundas podem aprender combinações dessas características, permitindo reconhecer o formato de um rosto e realizar sua classificação.</p><p>Embora a utilização de várias camadas permita resolver problemas complexos, redes neurais muito profundas podem apresentar um problema conhecido como desaparecimento do gradiente (<em>Vanishing Gradient</em>), que dificulta o processo de aprendizagem.</p><p>Com base nesse contexto, responda:</p><p>a) Explique qual é a vantagem de utilizar redes neurais com muitas camadas ocultas. Apresente um exemplo de como ocorre o aprendizado progressivo das características em um sistema de reconhecimento facial, identificando o que as primeiras camadas, as intermediárias e as mais profundas podem aprender. b) Explique o que é o problema do desaparecimento do gradiente (<em>Vanishing Gradient</em>) e por que ele pode prejudicar o treinamento de redes neurais profundas. c) Apresente um exemplo numérico ou prático demonstrando como o gradiente pode diminuir progressivamente durante a retropropagação do erro (<em>Backpropagation</em>), dificultando a atualização dos pesos das primeiras camadas da rede.</p>",
+   "respostaFinal": "<p><strong>a) Vantagem de muitas camadas ocultas</strong></p><p>Cada camada aprende a partir do que a anterior já extraiu, formando uma <strong>hierarquia de características</strong>: padrões simples são combinados em padrões cada vez mais abstratos. Assim a rede aprende sozinha as representações (sem engenharia manual de atributos) e consegue modelar relações não lineares muito complexas com menos neurônios do que uma rede rasa precisaria.</p><ul><li><strong>Primeiras camadas:</strong> linhas, bordas, contornos, variações de brilho e cor.</li><li><strong>Intermediárias:</strong> combinam bordas em partes do rosto: olhos, nariz, boca, sobrancelhas, orelhas.</li><li><strong>Mais profundas:</strong> combinam as partes e suas posições relativas (distância entre os olhos, formato do queixo) no rosto inteiro, permitindo reconhecer que é um rosto e de <em>quem</em> é (classificação).</li></ul><p><strong>b) Desaparecimento do gradiente</strong></p><p>No treino, a retropropagação calcula o gradiente da perda em relação a cada peso usando a regra da cadeia: o gradiente de uma camada inicial é o <strong>produto</strong> das derivadas das ativações (e dos pesos) de todas as camadas posteriores. Com funções como sigmoide ou tanh, essas derivadas são pequenas (sigmoide: no máximo 0,25). Multiplicando muitos valores menores que 1, o gradiente encolhe exponencialmente até quase zero nas primeiras camadas.</p><p>Por que prejudica: a atualização é <code>w ← w − η · gradiente</code>. Com gradiente ≈ 0, as primeiras camadas praticamente não mudam; elas continuam extraindo características ruins (as bordas da letra a), e todas as camadas acima trabalham sobre uma base ruim. O treino fica muito lento ou estagna, e a profundidade deixa de ajudar.</p><p>Soluções usuais: ativação ReLU (derivada 1 para x &gt; 0), inicialização adequada dos pesos (Xavier/He), normalização em lote (batch normalization) e conexões residuais (ResNet).</p><p><strong>c) Exemplo numérico</strong></p><p>Rede com 10 camadas, ativação sigmoide, pesos ≈ 1 e, no melhor caso, derivada da sigmoide = 0,25 em cada camada. Gradiente do erro na saída = 1.</p><table><thead><tr><th>Camada (da saída para a entrada)</th><th>Gradiente que chega</th></tr></thead><tbody><tr><td>10 (saída)</td><td>0,25</td></tr><tr><td>9</td><td>0,25² = 0,0625</td></tr><tr><td>8</td><td>0,25³ ≈ 0,0156</td></tr><tr><td>6</td><td>0,25⁵ ≈ 0,00098</td></tr><tr><td>4</td><td>0,25⁷ ≈ 0,000061</td></tr><tr><td>1 (primeira)</td><td>0,25¹⁰ ≈ 0,00000095</td></tr></tbody></table><p>Com taxa de aprendizagem η = 0,1, o peso da última camada muda 0,1 × 0,25 = 0,025 por passo, enquanto o da primeira muda 0,1 × 0,00000095 ≈ 0,0000001, cerca de <strong>260 mil vezes menos</strong>. A primeira camada precisaria de centenas de milhares de iterações para mudar o que a última muda em uma. Com ReLU, a derivada nas unidades ativas é 1, e 1¹⁰ = 1: o gradiente chega inteiro.</p>",
+   "resolucao": "<p>Resposta construída com o conteúdo de redes profundas e retropropagação da U4. Derivada máxima da sigmoide (0,25), o cálculo numérico, ReLU, Xavier/He, batch normalization e ResNet são conhecimento geral.</p>",
+   "fonte": "U4 - Livro Didático, Aulas 4.1 a 4.4 (Perceptron, MLP, retropropagação, CNN, aprendizado profundo). Complementos de conhecimento geral indicados na resolução."
+  }
+ ]
+},
+  {
    "id": "u2-atividade-aprendizagem",
    "titulo": "U2 - Atividade de Aprendizagem",
    "fonte": "Questões respondidas na thread (arquivo U2 - Atividade de Aprendizagem.txt)",
