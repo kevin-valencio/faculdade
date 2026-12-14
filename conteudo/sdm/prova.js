@@ -12,8 +12,28 @@ registrarProva({
   modulos: [
     {
       id: "pv-memoria",
-      titulo: "1. Latches e flip-flops",
+      titulo: "1. Circuitos sequenciais: latches e flip-flops",
       topicos: [
+        {
+          id: "pv-comb-seq",
+          titulo: "Circuito combinacional x sequencial",
+          fonte: "U2 - Livro Didático, Aula 1; AulaSD_3.pptx (Introdução)",
+          html: `
+            <table>
+              <thead><tr><th></th><th>Combinacional</th><th>Sequencial</th></tr></thead>
+              <tbody>
+                <tr><td>Saída depende de</td><td>Só das <strong>entradas atuais</strong></td><td>Das entradas atuais <strong>e do estado anterior</strong></td></tr>
+                <tr><td>Memória</td><td><strong>Não tem</strong></td><td><strong>Tem</strong> (guarda bits)</td></tr>
+                <tr><td>Realimentação</td><td>Não (sinal vai só da entrada para a saída)</td><td>Sim (a saída volta para a entrada)</td></tr>
+                <tr><td>Clock</td><td>Não usa</td><td>Geralmente usa (síncrono); latch é assíncrono</td></tr>
+                <tr><td>Blocos</td><td>Portas lógicas (AND, OR, NOT...)</td><td>Latches e flip-flops + portas</td></tr>
+                <tr><td>Exemplos</td><td>MUX, DEMUX, somador, subtrator, comparador, codificador, decodificador</td><td>Latch, flip-flop, contador, registrador, memória, máquina de estados</td></tr>
+              </tbody>
+            </table>
+            <p>Uma CPU usa os dois: a parte combinacional (ULA) faz as contas; a sequencial (registradores) guarda o estado e controla a execução.</p>
+            <div class="caixa exemplo" data-titulo="Exemplo do dia a dia"><p>Combinacional: uma calculadora que só mostra A + B enquanto você segura as teclas. Sequencial: o botão de elevador, que "lembra" do andar chamado mesmo depois que você solta.</p></div>
+            <div class="caixa prova" data-titulo="Como explicar"><p>"No circuito combinacional a saída depende só das entradas daquele momento e não há memória. No sequencial a saída depende também do estado anterior, porque ele tem memória (flip-flops e latches) com realimentação."</p></div>`
+        },
         {
           id: "pv-armazenar",
           titulo: "Como um latch armazena um bit",
