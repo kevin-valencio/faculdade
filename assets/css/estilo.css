@@ -390,3 +390,9 @@ html { -webkit-tap-highlight-color: transparent; }
   /* em card compacto, células vazias (ex.: diagrama de pipeline) não aparecem */
   .tabela-rolagem.cards.curta td:empty { display: none; }
 }
+
+/* celular: 5 abas cabem sem rolar (S21 FE, 384px) */
+@media (max-width: 480px) {
+  .nav-abas { gap: 2px; }
+  .nav-aba { flex: 1 1 auto; min-width: 0; padding: 7px 3px; font-size: 0.8rem; }
+}
