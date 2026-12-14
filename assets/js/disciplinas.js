@@ -5,6 +5,7 @@ window.DISCIPLINAS = {
     nome: "Fundamentos de IA",
     nomeCompleto: "Fundamentos da Inteligência Artificial",
     reforco: true,
+    prova: true,
     descricao: "Conceitos e história da IA, agentes inteligentes, aprendizado de máquina, algoritmos de busca e heurísticas, lógica nebulosa (fuzzy) e redes neurais artificiais."
   },
   ps: {
@@ -19,10 +20,11 @@ window.DISCIPLINAS = {
     nome: "Sistemas Digitais e Microprocessadores",
     nomeCompleto: "Sistemas Digitais e Microprocessadores",
     reforco: true,
+    prova: true,
     descricao: "Sistemas de numeração, álgebra booleana e portas lógicas, circuitos combinacionais e sequenciais, arquitetura de microprocessadores e microcontroladores (Arduino)."
   }
 };
 window.ORDEM_DISCIPLINAS = ["fia", "ps", "sdm"];
 
 /* Versão usada para forçar o navegador a baixar arquivos novos após cada atualização. */
-window.VERSAO = "20261209-3";
+window.VERSAO = "20261214-1";

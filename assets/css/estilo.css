@@ -87,6 +87,13 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
 .card h2 a { color: var(--heading); }
 .card p { color: var(--text-muted); margin: 0 0 22px; flex: 1; font-size: 0.97rem; }
 .card-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.bloco-prova {
+  background: var(--surface); border: 1px solid var(--accent); border-radius: 14px;
+  padding: 24px; margin: 0 0 28px; text-align: center;
+}
+.bloco-prova h2 { font-size: 1.3rem; margin: 0 0 6px; color: var(--heading); }
+.bloco-prova p { color: var(--text-muted); margin: 0 0 16px; }
+.bloco-prova .card-acoes { justify-content: center; }
 
 /* ---------- navbar ---------- */
 .navbar {

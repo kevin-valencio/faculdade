@@ -13,7 +13,7 @@
   <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/icone-180.png">
   <title>Revisão para Provas</title>
-  <link rel="stylesheet" href="assets/css/estilo.css?v=20261209-3">
+  <link rel="stylesheet" href="assets/css/estilo.css?v=20261214-1">
 </head>
 <body class="pagina-inicial">
   <main class="inicio">
@@ -22,9 +22,17 @@
       <h1>Revisão para Provas</h1>
       <p class="subtitulo">Conteúdo organizado por disciplina a partir dos materiais de aula, com revisão por tópicos e atividades resolvidas.</p>
     </header>
+    <section class="bloco-prova" aria-label="Revisão para prova">
+      <h2>Revisão para prova</h2>
+      <p>Conceitos rápidos e objetivos para responder a prova.</p>
+      <div class="card-acoes">
+        <a class="botao" href="prova.html?d=fia">Fundamentos de IA</a>
+        <a class="botao" href="prova.html?d=sdm">Sistemas Digitais</a>
+      </div>
+    </section>
     <section id="cards" class="cards" aria-label="Disciplinas"></section>
   </main>
-  <script src="assets/js/disciplinas.js?v=20261209-3"></script>
+  <script src="assets/js/disciplinas.js?v=20261214-1"></script>
   <script>
     (function () {
       var box = document.getElementById("cards");
@@ -43,6 +51,7 @@
           '<a class="botao secundario" href="topicos.html?d=' + s + '">Tópicos</a>' +
           (d.reforco ? '<a class="botao secundario" href="reforco.html?d=' + s + '">Reforço</a>' : '') +
           (d.resumo ? '<a class="botao secundario" href="resumo.html?d=' + s + '">Resumo</a>' : '') +
+          (d.prova ? '<a class="botao secundario" href="prova.html?d=' + s + '">Prova</a>' : '') +
           '</div>';
         box.appendChild(card);
       });

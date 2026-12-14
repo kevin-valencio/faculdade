@@ -153,8 +153,8 @@
   var sigla = (params.get("d") || "").toLowerCase();
   var disc = window.DISCIPLINAS[sigla];
   var pagina = document.body.getAttribute("data-pagina"); // "revisao" | "topicos" | "atividades" | "reforco" | "resumo"
-  var ARQUIVO_DA_PAGINA = { revisao: "revisao", topicos: "revisao", atividades: "atividades", reforco: "reforco", resumo: "resumo" };
-  var TITULO_DA_PAGINA = { revisao: "Revisão", topicos: "Tópicos", atividades: "Atividades", reforco: "Reforço", resumo: "Resumo" };
+  var ARQUIVO_DA_PAGINA = { revisao: "revisao", topicos: "revisao", atividades: "atividades", reforco: "reforco", resumo: "resumo", prova: "prova" };
+  var TITULO_DA_PAGINA = { revisao: "Revisão", topicos: "Tópicos", atividades: "Atividades", reforco: "Reforço", resumo: "Resumo", prova: "Revisão para prova" };
 
   function montarNavbar() {
     var nav = document.getElementById("navbar");
@@ -163,6 +163,7 @@
       var abas = [["revisao", "Revisão"], ["topicos", "Tópicos"], ["atividades", "Atividades"]];
       if (disc.reforco) abas.push(["reforco", "Reforço"]);
       if (disc.resumo) abas.push(["resumo", "Resumo"]);
+      if (disc.prova) abas.push(["prova", "Prova"]);
       links = abas.map(function (a) {
         return '<a class="nav-aba' + (pagina === a[0] ? " ativa" : "") + '" href="' + a[0] + '.html?d=' + sigla + '"' +
           (pagina === a[0] ? ' aria-current="page"' : "") + ">" + a[1] + "</a>";
@@ -272,6 +273,11 @@
   /* ---------- página de resumo (resumo rápido para reler antes da prova) ---------- */
   window.registrarResumo = function (dados) {
     if (pagina === "resumo" && dados) renderAula(dados, "Resumo rápido");
+  };
+
+  /* ---------- página "Revisão para prova" (conceitos rápidos) ---------- */
+  window.registrarProva = function (dados) {
+    if (pagina === "prova" && dados) renderAula(dados, "Revisão para prova");
   };
 
   function renderAula(dados, sobretitulo) {
@@ -489,6 +495,8 @@
     document.title = (TITULO_DA_PAGINA[pagina] || "Revisão") + " — " + disc.nome;
     if (pagina === "reforco" && !disc.reforco) {
       aviso("Sem reforço para esta disciplina", "A página de reforço existe apenas para Sistemas Digitais e Microprocessadores.");
+    } else if (pagina === "prova" && !disc.prova) {
+      aviso("Sem revisão para prova nesta disciplina", "A revisão para prova existe para Fundamentos de IA e Sistemas Digitais.");
     } else if (pagina === "resumo" && !disc.resumo) {
       aviso("Sem resumo para esta disciplina", "A página de resumo existe apenas para Projeto de Software.");
     } else {
